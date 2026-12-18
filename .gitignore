@@ -1,0 +1,9 @@
+# tools
+.poolside/
+.venv/
+
+# caches
+**/__pycache__/
+
+# etc
+**/.DS_Store

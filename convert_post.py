@@ -30,6 +30,7 @@ import markdown as md_lib
 import yaml
 
 import add_news
+from bump_assets import asset_token
 
 # ── Configurable paths ─────────────────────────────────────────────────────────
 WEBSITE_ROOT      = Path(__file__).resolve().parent
@@ -38,6 +39,10 @@ ASSETS_BLOG_IMG   = WEBSITE_ROOT / "assets" / "img" / "blog"
 BLOG_HTML         = WEBSITE_ROOT / "blog.html"
 TAGS_HTML         = WEBSITE_ROOT / "blog" / "tags.html"
 INDEX_HTML        = WEBSITE_ROOT / "index.html"
+
+# Cache-busting token shared with the hand-written pages (see bump_assets.py):
+# generated posts reference the same versioned URLs as everything else.
+ASSET_VERSION     = asset_token()
 
 
 # ── Parsing ────────────────────────────────────────────────────────────────────
@@ -316,7 +321,7 @@ def render_post_page(
     <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
-    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../styles.css?v={ASSET_VERSION}">
 
 {SPECULATION_RULES}
 </head>
@@ -353,7 +358,7 @@ def render_post_page(
             <img id="lightbox-img" src="" alt="">
         </div>
     </div>
-    <script src="../site.js" defer></script>
+    <script src="../site.js?v={ASSET_VERSION}" defer></script>
 </body>
 </html>
 """
