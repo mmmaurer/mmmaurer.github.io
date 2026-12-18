@@ -41,7 +41,7 @@ WEBSITE_ROOT = Path(__file__).resolve().parent
 INDEX_HTML = WEBSITE_ROOT / "index.html"
 
 NEWS_LIST_MARKER = '<div class="news-list" id="news-list">'
-INDENT = " " * 20  # indentation of <article> elements inside the list
+INDENT = " " * 28  # indentation of <article> elements inside the list
 
 
 class NewsError(ValueError):

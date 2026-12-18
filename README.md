@@ -4,13 +4,19 @@ Source of [mmmaurer.github.io](https://mmmaurer.github.io) — a static personal
 website (plain HTML, CSS, and a little JavaScript) with a home page, news and
 publication lists, and a small blog.
 
+Note that this is a mostly vibe-coded personal academic website, not a general-purpose template.
+I do not recommend using it as a template for your own site; it is not designed to be general-purpose, well-structured or designed, or user-friendly.
+It is intended for my own use, catered to my specific needs, and may change without notice.
+
+In the spirit of free and open source, I share it nonetheless, just in case it is useful to someone else. 
+
 ## Contents
 
 - `index.html` — home page (about, news, publications, contact)
 - `blog.html` — blog index; posts live in `blog/`
 - `blog/tags.html` — client-side tag filter for the blog
 - `styles.css`, `site.js` — shared styling and behaviour (theme toggle, nav,
-  BibTeX copy, lightbox, news “show more”)
+  BibTeX copy, lightbox, blog post side map, news “show more”)
 - `assets/` — icons, images, posters, slides, and PDFs
 - `add_publication.py` — add a paper to the publication list from BibTeX
 - `add_news.py` — add an item to the news section
@@ -281,10 +287,27 @@ The script:
    `assets/img/blog/`.
 3. Converts Markdown to HTML, adds lazy loading and a click-to-zoom lightbox
    wrapper to images, and uses the first paragraph as the excerpt.
-4. Writes the post to `blog/<timestamp>.html`.
-5. Prepends the post to `blog.html` and to the `POSTS` array in
+4. Anchors the headings and builds the post's table of contents (“side map”).
+5. Writes the post to `blog/<timestamp>.html`.
+6. Prepends the post to `blog.html` and to the `POSTS` array in
    `blog/tags.html`.
-6. With `--add-news`, adds the news item to `index.html`.
+7. With `--add-news`, adds the news item to `index.html`.
+
+### Table of contents
+
+Every `h1`–`h4` in the post gets a stable `id` derived from its text (e.g.
+`## 2. Start simple` → `#2-start-simple`; duplicates get `-2`, `-3`, …).
+From those headings a table of contents is generated and placed above the
+article body as `<nav class="post-toc">`. `styles.css` shows it as a sticky
+column to the right of the text on wide screens; below 960px it collapses into
+a `<details>` block above the article. `site.js` highlights the heading
+currently in view while scrolling. Posts with fewer than two headings get no
+table of contents.
+
+Existing posts generated before this feature do not have a side map. Because
+the markup is static (nothing is built in the browser), bringing an old post up
+to date just means adding `id`s to its headings and a matching
+`<nav class="post-toc">` block, exactly as the script now emits them.
 
 ### Frontmatter
 

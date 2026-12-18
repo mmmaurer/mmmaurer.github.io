@@ -49,7 +49,7 @@ INDEX_HTML = WEBSITE_ROOT / "index.html"
 
 PUBLICATION_LIST_MARKER = '<div class="publication-list">'
 PUBLICATION_TAG = '<article class="publication"'  # may carry an id attribute
-INDENT = " " * 20  # indentation of <article> elements inside the list
+INDENT = " " * 28  # indentation of <article> elements inside the list
 
 # Author highlighted in bold on the website.  Either a surname ("Maurer") or a
 # full name ("Maximilian Maurer"); can be changed with --author.

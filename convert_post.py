@@ -10,6 +10,9 @@ Usage:
 Images referenced with Obsidian's ![[file.jpg]] syntax are copied from
 the vault's attachments folder into assets/img/blog/.
 
+Headings get anchors and the post is given a table of contents ("side map")
+built from them, which is shown as a sticky column next to the article.
+
 With ``--add-news`` a news item "New blog post: <title>" is also added to
 index.html, where the title links to the new post.
 """
@@ -101,6 +104,115 @@ def wrap_images(html: str) -> str:
     return re.sub(r"<img\b[^>]*>", _wrap, html)
 
 
+# ── Table of contents ("side map") ─────────────────────────────────────────────
+
+# Headings that become entries of the side map. The post body uses <h1> for its
+# main sections (Markdown "#"), so h1 is part of the outline as well.
+_HEADING_RE = re.compile(r"<h([1-4])([^>]*)>(.*?)</h\1>", re.DOTALL)
+_ID_ATTR_RE = re.compile(r'\bid="([^"]*)"')
+_TAG_RE = re.compile(r"<[^>]+>")
+
+# A single heading is not worth a table of contents.
+TOC_MIN_HEADINGS = 2
+
+
+def heading_anchor(text: str) -> str:
+    """Slugify heading text into a stable, URL-friendly anchor."""
+    plain = html_lib.unescape(_TAG_RE.sub("", text))
+    slug = re.sub(r"[^\w\s-]", "", plain).strip().lower()
+    slug = re.sub(r"[\s_-]+", "-", slug).strip("-")
+    return slug or "section"
+
+
+def add_heading_anchors(html: str) -> tuple[str, list[dict]]:
+    """
+    Give every h1–h4 in the post an id (keeping existing ones) and collect
+    the headings for the table of contents.
+    """
+    headings: list[dict] = []
+    seen: dict[str, int] = {}
+
+    def _replace(match: re.Match) -> str:
+        level = int(match.group(1))
+        attrs = match.group(2) or ""
+        inner = match.group(3)
+
+        existing = _ID_ATTR_RE.search(attrs)
+        if existing:
+            anchor = existing.group(1)
+        else:
+            base = heading_anchor(inner)
+            count = seen.get(base, 0) + 1
+            seen[base] = count
+            anchor = base if count == 1 else f"{base}-{count}"
+            attrs = f'{attrs} id="{anchor}"' if attrs else f' id="{anchor}"'
+
+        headings.append({
+            "level": level,
+            "anchor": anchor,
+            # Plain text: tags stripped, entities decoded (the renderer escapes).
+            "text": html_lib.unescape(_TAG_RE.sub("", inner)).strip(),
+        })
+        return f"<h{level}{attrs}>{inner}</h{level}>"
+
+    return _HEADING_RE.sub(_replace, html), headings
+
+
+def _toc_tree(headings: list[dict]) -> list[dict]:
+    """Nest headings according to their levels (h2 below the preceding h1, …)."""
+    roots: list[dict] = []
+    stack: list[tuple[int, list[dict]]] = []
+
+    for heading in headings:
+        node = {"anchor": heading["anchor"], "text": heading["text"], "children": []}
+        while stack and heading["level"] <= stack[-1][0]:
+            stack.pop()
+        (stack[-1][1] if stack else roots).append(node)
+        stack.append((heading["level"], node["children"]))
+
+    return roots
+
+
+def _render_toc_items(nodes: list[dict], depth: int = 0) -> list[str]:
+    indent = "    " * depth
+    lines = [f'{indent}<ol class="post-toc-list">']
+    for node in nodes:
+        anchor = html_lib.escape(node["anchor"], quote=True)
+        label = html_lib.escape(node["text"])
+        link = f'<a class="post-toc-link" href="#{anchor}">{label}</a>'
+        if node["children"]:
+            lines.append(f"{indent}    <li>")
+            lines.append(f"{indent}        {link}")
+            lines.extend(_render_toc_items(node["children"], depth + 2))
+            lines.append(f"{indent}    </li>")
+        else:
+            lines.append(f"{indent}    <li>{link}</li>")
+    lines.append(f"{indent}</ol>")
+    return lines
+
+
+def build_toc(html: str) -> tuple[str, str]:
+    """
+    Add anchors to the post's headings and build the side-map navigation.
+
+    Returns the modified HTML and the table-of-contents markup (an empty
+    string when the post has too few headings to warrant one).
+    """
+    html, headings = add_heading_anchors(html)
+    if len(headings) < TOC_MIN_HEADINGS:
+        return html, ""
+
+    lines = [
+        '<nav class="post-toc" aria-label="On this page">',
+        '    <details class="post-toc-details" open>',
+        '        <summary class="post-toc-title">On this page</summary>',
+        *_render_toc_items(_toc_tree(headings), depth=2),
+        '    </details>',
+        '</nav>',
+    ]
+    return html, "\n".join(lines)
+
+
 def _find_attachment(fname: str, src: Path) -> Path | None:
     """
     Locate an attachment by walking up from the source file's directory,
@@ -164,7 +276,13 @@ SPECULATION_RULES = """    <!-- Chrome can prerender pages on hover, making navi
     </script>"""
 
 
-def render_post_page(title: str, date_str: str, tags: list[str], content_html: str) -> str:
+def render_post_page(
+    title: str,
+    date_str: str,
+    tags: list[str],
+    content_html: str,
+    toc_html: str = "",
+) -> str:
     tag_links = "\n                            ".join(
         f'<a href="tags.html?tag={t}" class="blog-tag">{t}</a>' for t in tags
     )
@@ -172,6 +290,14 @@ def render_post_page(title: str, date_str: str, tags: list[str], content_html: s
         "                    " + line if line.strip() else line
         for line in content_html.splitlines()
     )
+    # The side map sits between the header and the body; CSS moves it into a
+    # sticky second column on wide screens.
+    toc_block = ""
+    if toc_html:
+        toc_block = "\n".join(
+            "                " + line if line.strip() else line
+            for line in toc_html.splitlines()
+        ) + "\n\n"
     safe_title = html_lib.escape(title)
     description = html_lib.escape(f"Blog post: {title}")
     return f"""<!DOCTYPE html>
@@ -185,7 +311,7 @@ def render_post_page(title: str, date_str: str, tags: list[str], content_html: s
     <title>{safe_title} — Maximilian Maurer</title>
     <meta name="description" content="{description}">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#fbfbfc">
+    <meta name="theme-color" content="#ffffff">
 
     <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
@@ -211,7 +337,7 @@ def render_post_page(title: str, date_str: str, tags: list[str], content_html: s
                     </div>
                 </div>
 
-                <div class="blog-post-content">
+{toc_block}                <div class="blog-post-content">
 {indented_content}
                 </div>
 
@@ -220,6 +346,9 @@ def render_post_page(title: str, date_str: str, tags: list[str], content_html: s
                 </div>
             </article>
         </main>
+        <footer class="site-footer">
+            <p>© 2026 Maximilian Maurer</p>
+        </footer>
         <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" tabindex="-1">
             <img id="lightbox-img" src="" alt="">
         </div>
@@ -330,6 +459,8 @@ def main() -> None:
     converter = md_lib.Markdown(extensions=["extra", "smarty"])
     content_html = converter.convert(body)
     content_html = wrap_images(content_html)
+    # Anchor every heading and build the side map used to navigate the post.
+    content_html, toc_html = build_toc(content_html)
     excerpt = first_paragraph_text(content_html)
 
     # Write post HTML
@@ -337,7 +468,7 @@ def main() -> None:
     post_filename = f"{timestamp}.html"
     out_path     = BLOG_DIR / post_filename
     out_path.write_text(
-        render_post_page(title, date_str, tags, content_html),
+        render_post_page(title, date_str, tags, content_html, toc_html),
         encoding="utf-8",
     )
     print(f"  Created:  blog/{post_filename}")

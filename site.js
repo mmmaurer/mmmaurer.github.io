@@ -1,7 +1,7 @@
 /*!
  * site.js — single source of truth for the site navigation and shared
  * behaviour (dark-mode toggle, BibTeX copy, news "show more", lightbox,
- * link prefetching).
+ * blog post side map, link prefetching).
  *
  * Include on every page, right before </body>:
  *     <script src="site.js" defer></script>
@@ -70,8 +70,7 @@
   brand.href = `${ROOT}index.html`;
   brand.setAttribute('aria-label', 'Maximilian Maurer — home');
   brand.innerHTML =
-    '<span class="brand-mark" aria-hidden="true">M</span>' +
-    '<span class="brand-name">Maximilian Maurer</span>';
+    '<span class="brand-first">Maximilian</span> <span class="brand-last">Maurer</span>';
 
   // -- centre: section links --
   const ul = document.createElement('ul');
@@ -106,9 +105,7 @@
   const navRight = document.createElement('div');
   navRight.className = 'nav-right';
 
-  const social = document.createElement('div');
-  social.className = 'social-icons';
-  for (const s of SOCIAL) {
+  const socialLink = (s) => {
     const a = document.createElement('a');
     a.className = 'social-link';
     a.href = s.href;
@@ -117,8 +114,12 @@
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
     a.innerHTML = `<img src="${ROOT}assets/icons/${s.icon}" alt="" loading="lazy" decoding="async">`;
-    social.appendChild(a);
-  }
+    return a;
+  };
+
+  const social = document.createElement('div');
+  social.className = 'social-icons';
+  for (const s of SOCIAL) social.appendChild(socialLink(s));
 
   const themeToggle = document.createElement('button');
   themeToggle.id = 'theme-toggle';
@@ -136,6 +137,12 @@
 
   nav.replaceChildren(navContent);
 
+  // The home page shows the same social links in its profile column.
+  const profileSocial = document.getElementById('profile-social');
+  if (profileSocial) {
+    for (const s of SOCIAL) profileSocial.appendChild(socialLink(s));
+  }
+
   // =======================================================================
   // Theme (initial value comes from the inline <head> script)
   // =======================================================================
@@ -149,7 +156,7 @@
     themeToggle.setAttribute('aria-pressed', String(dark));
     themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
     themeToggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
-    if (themeMeta) themeMeta.content = dark ? '#17161f' : '#fbfbfc';
+    if (themeMeta) themeMeta.content = dark ? '#20212b' : '#ffffff';
   };
 
   const initialTheme = html.getAttribute('data-theme') ||
@@ -381,5 +388,125 @@
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') close();
     });
+  }
+
+  // =======================================================================
+  // Post side map — table of contents (blog post pages only)
+  // =======================================================================
+  const postToc = document.querySelector('.blog-post .post-toc');
+  if (postToc) {
+    const tocDetails = postToc.querySelector('details');
+
+    // Wide screens show the list as a sticky column next to the article;
+    // narrow screens start collapsed so the text stays above the fold.
+    const narrowLayout = window.matchMedia('(max-width: 960px)');
+    const syncDisclosure = () => {
+      if (tocDetails) tocDetails.open = !narrowLayout.matches;
+    };
+    syncDisclosure();
+    narrowLayout.addEventListener('change', syncDisclosure);
+
+    // Collapse the list again after following a link on a narrow screen.
+    if (tocDetails) {
+      postToc.addEventListener('click', (event) => {
+        if (narrowLayout.matches && event.target.closest?.('a[href^="#"]')) {
+          tocDetails.open = false;
+        }
+      });
+    }
+
+    // Map each table-of-contents link to the heading it points at.
+    const linkById = new Map();
+    const headings = [];
+    for (const link of postToc.querySelectorAll('.post-toc-link')) {
+      let id = link.hash.slice(1);
+      try { id = decodeURIComponent(id); } catch { /* keep the raw id */ }
+      const heading = document.getElementById(id);
+      if (!heading || linkById.has(heading.id)) continue;
+      linkById.set(heading.id, link);
+      headings.push(heading);
+    }
+
+    if (headings.length) {
+      // The nearest scrollable ancestor, so a long list follows the reader.
+      const scrollContainer = (element) => {
+        for (let node = element.parentElement; node; node = node.parentElement) {
+          const { overflowY } = getComputedStyle(node);
+          if (/(auto|scroll)/.test(overflowY) &&
+              node.scrollHeight > node.clientHeight + 1) {
+            return node;
+          }
+        }
+        return null;
+      };
+
+      let activeId = '';
+      let frame = 0;
+      // Match the anchor offset used when an in-page link is followed.
+      let anchorOffset = 0;
+
+      const measureOffset = () => {
+        const padding = parseFloat(
+          getComputedStyle(document.documentElement).scrollPaddingTop
+        );
+        anchorOffset = (Number.isFinite(padding) ? padding : 0) + 8;
+      };
+
+      const updateActive = () => {
+        frame = 0;
+        let current = '';
+        for (const heading of headings) {
+          if (heading.getBoundingClientRect().top <= anchorOffset) current = heading.id;
+          else break;
+        }
+
+        // Short final headings may never reach the top of the viewport: once
+        // the page is scrolled to the end, highlight the last one.
+        if (window.innerHeight + window.scrollY >=
+            document.documentElement.scrollHeight - 2) {
+          current = headings[headings.length - 1].id;
+        }
+        if (current === activeId) return;
+        activeId = current;
+
+        let activeLink = null;
+        for (const [id, link] of linkById) {
+          const active = id === current;
+          link.classList.toggle('is-active', active);
+          if (active) {
+            link.setAttribute('aria-current', 'location');
+            activeLink = link;
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        }
+
+        // Keep the highlighted entry visible inside the (possibly scrolling) list.
+        const scroller = activeLink && scrollContainer(activeLink);
+        if (scroller) {
+          const box = scroller.getBoundingClientRect();
+          const rect = activeLink.getBoundingClientRect();
+          if (rect.top < box.top + 8) {
+            scroller.scrollTop -= box.top + 8 - rect.top;
+          } else if (rect.bottom > box.bottom - 8) {
+            scroller.scrollTop += rect.bottom - (box.bottom - 8);
+          }
+        }
+      };
+
+      const onScroll = () => {
+        if (!frame) frame = requestAnimationFrame(updateActive);
+      };
+
+      const onResize = () => {
+        measureOffset();
+        onScroll();
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onResize, { passive: true });
+      measureOffset();
+      updateActive();
+    }
   }
 })();

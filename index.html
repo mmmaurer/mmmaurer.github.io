@@ -19,7 +19,7 @@
     <meta name="description" content="Maximilian Maurer is a PhD researcher at GESIS and Heinrich Heine University Düsseldorf working on argument mining, linguistic features, and LLM-generated text.">
     <meta name="author" content="Maximilian Maurer">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#fbfbfc">
+    <meta name="theme-color" content="#ffffff">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Maximilian Maurer — Computational Social Science">
@@ -43,33 +43,43 @@
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="container">
-        <!-- Side Navigation -->
-        <nav class="sidebar" id="site-nav"></nav>
 
+    <!-- Top bar -->
+    <nav class="sidebar" id="site-nav"></nav>
+
+    <!-- Banner -->
+    <header class="hero">
+        <div class="hero-inner">
+            <p class="hero-quote">I'm a PhD researcher interested in who differs in their perception and production of language and what in the linguistic material makes them differ.</p>
+            <p class="hero-source">Computational Social Science · GESIS &amp; HHU Düsseldorf</p>
+            <div class="hero-actions">
+                <a class="btn btn--primary" href="mailto:maximilian.maurer@gesis.org">Get in touch</a>
+                <a class="btn" href="https://scholar.google.com/citations?user=gKqjcwEAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+                <a class="btn" href="https://github.com/mmmaurer" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
         <!-- Main Content -->
         <main class="content" id="main" tabindex="-1">
-            <!-- Intro -->
-            <header class="hero">
-                <p class="hero-eyebrow">Computational Social Science · GESIS &amp; HHU Düsseldorf</p>
-                <h1>Maximilian Maurer</h1>
-                <p class="hero-lede">I'm a PhD researcher interested in who differs in their perception and production of language and what in the linguistic material makes them differ.</p>
-                <div class="hero-actions">
-                    <a class="btn btn--primary" href="mailto:maximilian.maurer@gesis.org">Get in touch</a>
-                    <a class="btn" href="https://scholar.google.com/citations?user=gKqjcwEAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-                    <a class="btn" href="https://github.com/mmmaurer" target="_blank" rel="noopener noreferrer">GitHub</a>
-                </div>
-            </header>
-
-            <!-- About Section -->
-            <section id="about" class="section">
-                <h2>About</h2>
-                <div class="about-content">
+            <div class="page-layout">
+                <!-- Profile -->
+                <aside class="profile">
                     <picture>
                         <source srcset="assets/img/img1.webp" type="image/webp">
                         <img src="assets/img/img1.jpg" alt="Portrait of Maximilian Maurer" class="profile-pic" width="400" height="341" decoding="async" fetchpriority="high">
                     </picture>
-                    <div class="about-text">
+                    <h1 class="profile-name">Maximilian Maurer</h1>
+                    <p class="profile-role">PhD researcher at GESIS and Heinrich Heine University Düsseldorf</p>
+                    <p class="profile-email"><a href="mailto:maximilian.maurer@gesis.org">maximilian.maurer@gesis.org</a></p>
+                    <div class="profile-social social-icons" id="profile-social"></div>
+                </aside>
+
+                <div class="page-main">
+                    <!-- About Section -->
+                    <section id="about" class="section">
+                        <h2>About</h2>
                         <p>I'm a third year PhD student in the Data Science Methods team in the <a href="https://www.gesis.org/en/institute/about-us/departments/computational-social-science">Computational Social Science department</a> at GESIS - Leibniz Institute for the Social Sciences in Cologne, Germany, and at Heinrich Heine University Düsseldorf.</p>
 
                         <p>On the one hand, my research interests include linguistic and annotator factors of (dis)agreement in text annotation and downstream effects on model behavior, in particular for subjective phenomena.
@@ -80,52 +90,50 @@
                         <p>To facilitate large-scale analyses using interpretable linguistic features, I developed a package called <a href="https://github.com/mmmaurer/elfen">elfen</a> (the German word for Santas little helpers 🧝) to extract them efficiently for large text datasets. For more information, check out the <a href="https://github.com/mmmaurer/elfen">GitHub repository</a> and the <a href="https://elfen.readthedocs.io/en/latest/">documentation</a>.</p>
 
                         <p>If you want to chat or would like to collaborate, feel free to reach out via <a href="mailto:maximilian.maurer@gesis.org">email</a>.</p>
-                    </div>
-                </div>
-            </section>
+                    </section>
 
-            <!-- News Section -->
-            <section id="news" class="section">
-                <h2>News</h2>
-                <div class="news-list" id="news-list">
-                    <article class="news-item">
-                        <p class="news-date"><strong>2026-10-20</strong></p>
-                        <p>I will present our work on "Promptology: A Large-Scale Systematic Analysis of Prompt Elements and Contextual Factors in Argument Generation" at EMNLP 2026 in Budapest!</p>
-                        <div class="pub-buttons">
-                            <a class="btn" href="assets/pdf/posters/promptology_poster.pdf" target="_blank" rel="noopener">Poster</a>
-                            <a class="btn" href="https://aclanthology.org/2026.emnlp-main.428/" target="_blank" rel="noopener">Paper</a>
+                    <!-- News Section -->
+                    <section id="news" class="section">
+                        <h2>News</h2>
+                        <div class="news-list" id="news-list">
+                            <article class="news-item">
+                                <p class="news-date"><strong>2026-10-20</strong></p>
+                                <p>I will present our work on "Promptology: A Large-Scale Systematic Analysis of Prompt Elements and Contextual Factors in Argument Generation" at EMNLP 2026 in Budapest!</p>
+                                <div class="pub-buttons">
+                                    <a class="btn" href="assets/pdf/posters/promptology_poster.pdf" target="_blank" rel="noopener">Poster</a>
+                                    <a class="btn" href="https://aclanthology.org/2026.emnlp-main.428/" target="_blank" rel="noopener">Paper</a>
+                                </div>
+                            </article>
+                            <article class="news-item">
+                                <p class="news-date"><strong>2026-06-06</strong></p>
+                                <p>I gave an invited talk in Bamberg in the research seminar of the Fundamentals of Natural Language Processing group. </p>
+                                <div class="pub-buttons">
+                                    <a class="btn" href="assets/pdf/slides/Invited_Talk_Bamberg.pdf" target="_blank" rel="noopener">Slides</a>
+                                </div>
+                            </article>
                         </div>
-                    </article>
-                    <article class="news-item">
-                        <p class="news-date"><strong>2026-06-06</strong></p>
-                        <p>I gave an invited talk in Bamberg in the research seminar of the Fundamentals of Natural Language Processing group. </p>
-                        <div class="pub-buttons">
-                            <a class="btn" href="assets/pdf/slides/Invited_Talk_Bamberg.pdf" target="_blank" rel="noopener">Slides</a>
+                        <div>
+                            <button id="news-toggle" class="btn news-more-btn" aria-expanded="false" aria-controls="news-list" style="display:none">More</button>
                         </div>
-                    </article>
-                </div>
-                <div>
-                    <button id="news-toggle" class="btn news-more-btn" aria-expanded="false" aria-controls="news-list" style="display:none">More</button>
-                </div>
-            </section>
+                    </section>
 
-            <!-- Publications Section -->
-            <section id="publications" class="section">
-                <h2>Publications</h2>
-                <div class="publications-cta" style="margin-bottom:0.75rem;">
-                    <a class="btn" href="https://scholar.google.com/citations?user=gKqjcwEAAAAJ" target="_blank" rel="noopener noreferrer">
-                        <img class="btn-icon" src="assets/icons/gsch.svg" alt="" width="18" height="18">See my full list of publications on Google Scholar
-                    </a>
-                </div>
-                <div class="publication-list">
-    <article class="publication">
-                        <h3><a href="https://aclanthology.org/2026.findings-aacl.10/">A Systematic Analysis of Linguistic Features in AI-Generated English Text Detection Across Domains and Models</a></h3>
-                        <p class="publication-meta">El Attar, Dönmez, <strong>Maurer</strong>, and Falenska. Findings of IJCNLP-AACL 2026, Hengqin, China.</p>
-                        <div class="pub-buttons">
-                            <a class="btn" href="https://aclanthology.org/2026.findings-aacl.10/" target="_blank" rel="noopener">Paper</a>
-                            <button class="btn bib-btn" data-bib-id="bib-elattar-etal-2026-systematic">BibTeX</button>
+                    <!-- Publications Section -->
+                    <section id="publications" class="section">
+                        <h2>Publications</h2>
+                        <div class="publications-cta" style="margin-bottom:0.75rem;">
+                            <a class="btn" href="https://scholar.google.com/citations?user=gKqjcwEAAAAJ" target="_blank" rel="noopener noreferrer">
+                                <img class="btn-icon" src="assets/icons/gsch.svg" alt="" width="18" height="18">See my full list of publications on Google Scholar
+                            </a>
                         </div>
-                        <pre class="bibtex" id="bib-elattar-etal-2026-systematic" style="display:none">@inproceedings{el-attar-etal-2026-systematic,
+                        <div class="publication-list">
+                            <article class="publication">
+                                <h3><a href="https://aclanthology.org/2026.findings-aacl.10/">A Systematic Analysis of Linguistic Features in AI-Generated English Text Detection Across Domains and Models</a></h3>
+                                <p class="publication-meta">El Attar, Dönmez, <strong>Maurer</strong>, and Falenska. Findings of IJCNLP-AACL 2026, Hengqin, China.</p>
+                                <div class="pub-buttons">
+                                    <a class="btn" href="https://aclanthology.org/2026.findings-aacl.10/" target="_blank" rel="noopener">Paper</a>
+                                    <button class="btn bib-btn" data-bib-id="bib-elattar-etal-2026-systematic">BibTeX</button>
+                                </div>
+                                <pre class="bibtex" id="bib-elattar-etal-2026-systematic" style="display:none">@inproceedings{el-attar-etal-2026-systematic,
     title = "A Systematic Analysis of Linguistic Features in {AI}-Generated {E}nglish Text Detection Across Domains and Models",
     author = {El Attar, Yassir  and
       D{\"o}nmez, Esra  and
@@ -147,19 +155,19 @@
     abstract = "Interpretable linguistic features offer a promising approach for explaining *why* a given text appears machine-generated, particularly for non-expert users. However, existing findings on which features reliably indicate LLM-generated text remain fragmented across feature sets, models, and text domains. To address this gap, we conduct a large-scale empirical study assessing the robustness of linguistic signals for characterizing AI-generated text. Our analysis covers 284 interpretable linguistic features across outputs from 30 LLMs and 10 text domains under cross-model and cross-domain generalization settings. We show that classifiers based solely on linguistic features can reliably distinguish AI-generated from human-written text. However, many previously proposed indicators prove strongly context-dependent, with the exception of measures of lexical richness, which remain robust signals across model families and text domains. These results demonstrate which linguistic signals generalize across contexts and provide a foundation for more reliable, interpretable analyses of AI-generated language."
 }
 </pre>
-                    </article>
-                    <article class="publication">
-                        <h3><a href="https://aclanthology.org/2026.emnlp-main.428/">Promptology: A Large-Scale Systematic Analysis of Prompt Elements and Contextual Factors in Argument Generation</a></h3>
-                        <p class="publication-meta"><strong>Maurer</strong>, Lisboa Cotovio, Melis, Romberg, Costa, and Lapesa. EMNLP 2026, Budapest, Hungary.</p>
-                        <div class="pub-buttons">
-                            <a class="btn" href="https://aclanthology.org/2026.emnlp-main.428/" target="_blank" rel="noopener">Paper</a>
-                            <button class="btn bib-btn" data-bib-id="bib-maurer-2026-promptology">BibTeX</button>
-                            <a class="btn" href="assets/pdf/posters/promptology_poster.pdf" target="_blank" rel="noopener">Poster</a>
-                            <a class="btn" href="https://github.com/mmmaurer/promptology" target="_blank" rel="noopener">Code</a>
-                            <a class="btn" href="https://huggingface.co/datasets/mmmaurer/promptology" target="_blank" rel="noopener">Data</a>
-                            <a class="btn" href="https://huggingface.co/datasets/mmmaurer/promptology-results" target="_blank" rel="noopener">Raw results</a>
-                        </div>
-                        <pre class="bibtex" id="bib-maurer-2026-promptology" style="display:none">@inproceedings{maurer-etal-2026-promptology,
+                            </article>
+                            <article class="publication">
+                                <h3><a href="https://aclanthology.org/2026.emnlp-main.428/">Promptology: A Large-Scale Systematic Analysis of Prompt Elements and Contextual Factors in Argument Generation</a></h3>
+                                <p class="publication-meta"><strong>Maurer</strong>, Lisboa Cotovio, Melis, Romberg, Costa, and Lapesa. EMNLP 2026, Budapest, Hungary.</p>
+                                <div class="pub-buttons">
+                                    <a class="btn" href="https://aclanthology.org/2026.emnlp-main.428/" target="_blank" rel="noopener">Paper</a>
+                                    <button class="btn bib-btn" data-bib-id="bib-maurer-2026-promptology">BibTeX</button>
+                                    <a class="btn" href="assets/pdf/posters/promptology_poster.pdf" target="_blank" rel="noopener">Poster</a>
+                                    <a class="btn" href="https://github.com/mmmaurer/promptology" target="_blank" rel="noopener">Code</a>
+                                    <a class="btn" href="https://huggingface.co/datasets/mmmaurer/promptology" target="_blank" rel="noopener">Data</a>
+                                    <a class="btn" href="https://huggingface.co/datasets/mmmaurer/promptology-results" target="_blank" rel="noopener">Raw results</a>
+                                </div>
+                                <pre class="bibtex" id="bib-maurer-2026-promptology" style="display:none">@inproceedings{maurer-etal-2026-promptology,
     title = "Promptology: A Large-Scale Systematic Analysis of Prompt Elements and Contextual Factors in Argument Generation",
     author = "Maurer, Maximilian  and
       Cotovio, Ana Lisboa  and
@@ -182,15 +190,15 @@
     abstract = "The ``political opinions'' of Large Language Models (LLMs) increasingly find their way into political discourse despite limited under- standing and control of these systems. Our paper adds to the understanding of how prompt manipulation impacts the multilingual generation of political arguments, focusing on two fundamental aspects of generated text: style and semantics. Starting from a reference set of Swiss politicians' arguments in German, Italian, and French, we conduct a large-scale prompt-manipulation experiment on 4 LLMs, building the prompts in a modular way (i.e., with blocks encoding socio-demographics, context, and examples) and testing all possible combinations. Using our parallel dataset of over 375k human argument-aligned generated arguments, we assess the detectability of LLM arguments through classification experiments with 160 linguistic features and semantic embeddings. We then carry out quantitative and qualitative analysis to understand how human- written vs. LLM-generated text compares, and to assess the impact of prompt manipulation.\par Our results show that human and LLM arguments are substantially different in style and semantics, making their identification easy for classifiers. Prompt manipulation does not substantially impact semantics and style, except for sociodemographic persona prompting, which makes generated texts moderately more human-like. Model, language, and topics impact the stability of the generated text most. We make the code, data, and raw results available via https://github.com/mmmaurer/promptology."
 }
 </pre>
-                    </article>
-                    <article class="publication" id="publication-maurer2026whatusinglinguisticfeatures">
-                        <h3><a href="https://arxiv.org/abs/2605.06318">Who and What? Using Linguistic Features and Annotator Characteristics to Analyze Annotation Variation</a></h3>
-                        <p class="publication-meta"><strong>Maurer</strong>, Linde, and Lapesa. arXiv 2026.</p>
-                        <div class="pub-buttons">
-                            <a class="btn" href="https://arxiv.org/abs/2605.06318" target="_blank" rel="noopener">Paper</a>
-                            <button class="btn bib-btn" data-bib-id="bib-maurer2026whatusinglinguisticfeatures">BibTeX</button>
-                        </div>
-                        <pre class="bibtex" id="bib-maurer2026whatusinglinguisticfeatures" style="display:none">@misc{maurer2026whatusinglinguisticfeatures,
+                            </article>
+                            <article class="publication" id="publication-maurer2026whatusinglinguisticfeatures">
+                                <h3><a href="https://arxiv.org/abs/2605.06318">Who and What? Using Linguistic Features and Annotator Characteristics to Analyze Annotation Variation</a></h3>
+                                <p class="publication-meta"><strong>Maurer</strong>, Linde, and Lapesa. arXiv 2026.</p>
+                                <div class="pub-buttons">
+                                    <a class="btn" href="https://arxiv.org/abs/2605.06318" target="_blank" rel="noopener">Paper</a>
+                                    <button class="btn bib-btn" data-bib-id="bib-maurer2026whatusinglinguisticfeatures">BibTeX</button>
+                                </div>
+                                <pre class="bibtex" id="bib-maurer2026whatusinglinguisticfeatures" style="display:none">@misc{maurer2026whatusinglinguisticfeatures,
     title={Who and What? Using Linguistic Features and Annotator Characteristics to Analyze Annotation Variation}, 
     author={Maximilian Maurer and Maximilian Linde and Gabriella Lapesa},
     year={2026},
@@ -200,20 +208,20 @@
     url={https://arxiv.org/abs/2605.06318}, 
 }
 </pre>
-                    </article>
-                    <article class="publication">
-                        <h3><a href="https://aclanthology.org/2026.eacl-demo.5/">elfen: A Python Package for Efficient Linguistic Feature Extraction for Natural Language Datasets</a></h3>
-                        <p class="publication-meta"><strong>Maurer</strong>. EACL 2026 (System Demonstrations), Rabat, Morocco.</p>
-                        <div class="pub-buttons">
-                            <a class="btn" href="https://aclanthology.org/2026.eacl-demo.5/" target="_blank" rel="noopener">Paper</a>
-                            <button class="btn bib-btn" data-bib-id="bib-maurer-2026-elfen">BibTeX</button>
-                            <a class="btn" href="assets/pdf/posters/elfen_poster.pdf" target="_blank" rel="noopener">Poster</a>
-                            <a class="btn" href="https://github.com/mmmaurer/elfen" target="_blank" rel="noopener">Code</a>
-                            <a class="btn" href="https://elfen.readthedocs.io/en/latest/" target="_blank" rel="noopener">Documentation</a>
-                            <a class="btn" href="https://pypi.org/project/elfen/" target="_blank" rel="noopener">PyPI</a>
-                            <a class="btn" href="https://github.com/mmmaurer/elfen-examples" target="_blank" rel="noopener">Example showcases</a>
-                        </div>
-                        <pre class="bibtex" id="bib-maurer-2026-elfen" style="display:none">@inproceedings{maurer-2026-elfen,
+                            </article>
+                            <article class="publication">
+                                <h3><a href="https://aclanthology.org/2026.eacl-demo.5/">elfen: A Python Package for Efficient Linguistic Feature Extraction for Natural Language Datasets</a></h3>
+                                <p class="publication-meta"><strong>Maurer</strong>. EACL 2026 (System Demonstrations), Rabat, Morocco.</p>
+                                <div class="pub-buttons">
+                                    <a class="btn" href="https://aclanthology.org/2026.eacl-demo.5/" target="_blank" rel="noopener">Paper</a>
+                                    <button class="btn bib-btn" data-bib-id="bib-maurer-2026-elfen">BibTeX</button>
+                                    <a class="btn" href="assets/pdf/posters/elfen_poster.pdf" target="_blank" rel="noopener">Poster</a>
+                                    <a class="btn" href="https://github.com/mmmaurer/elfen" target="_blank" rel="noopener">Code</a>
+                                    <a class="btn" href="https://elfen.readthedocs.io/en/latest/" target="_blank" rel="noopener">Documentation</a>
+                                    <a class="btn" href="https://pypi.org/project/elfen/" target="_blank" rel="noopener">PyPI</a>
+                                    <a class="btn" href="https://github.com/mmmaurer/elfen-examples" target="_blank" rel="noopener">Example showcases</a>
+                                </div>
+                                <pre class="bibtex" id="bib-maurer-2026-elfen" style="display:none">@inproceedings{maurer-2026-elfen,
     title = "{elfen: A Python Package for Efficient Linguistic Feature Extraction for Natural Language Datasets}",
     author = "Maurer, Maximilian",
     editor = "Croce, Danilo  and
@@ -230,19 +238,19 @@
     ISBN = "979-8-89176-382-1",
     abstract = "A detailed understanding of the basic properties of text collections produced by humans or generated synthetically is vital for all steps of the natural language processing system life cycle, from training to evaluating model performance and synthetic texts.To facilitate the analysis of these properties, we introduce elfen, a Python library for efficient linguistic feature extraction for text datasets. It includes the largest set of item-level linguistic features in eleven feature areas: surface-level, POS, lexical richness, readability, named entity, semantic, information-theoretic, emotion, psycholinguistic, dependency, and morphological features. Building on top of popular NLP and modern dataframe libraries, elfen enables feature extraction in various languages (80 at the moment) on thousands of items, even given limited computing resources. We show how using elfen enables linguistically informed data selection, outlier detection, and text collection comparison.We release elfen as an open-source PyPI package, accompanied by extensive documentation, including tutorials. We host the code at https://github.com/mmmaurer/elfen/, make it available through the GESIS Methods Hub at https://methodshub.gesis.org/library/methods/elfen/, and provide documentation and tutorials at https://elfen.readthedocs.io/en/latest/."
 </pre>
-                    </article>
-                    <article class="publication">
-                        <h3><a href="https://aclanthology.org/2025.emnlp-main.1755/">AI Argues Differently: Distinct Argumentative and Linguistic Patterns of LLMs in Persuasive Contexts</a></h3>
-                        <p class="publication-meta">Dönmez*, <strong>Maurer*</strong>, Lapesa, and Falenska. EMNLP 2025, Suzhou, China.</p>
-                        <div class="pub-buttons">
-                            <a class="btn" href="https://aclanthology.org/2025.emnlp-main.1755/" target="_blank" rel="noopener">Paper</a>
-                            <button class="btn bib-btn" data-bib-id="bib-donmez-etal-2025-ai">BibTeX</button>
-                            <a class="btn" href="https://github.com/esradonmez/ai-argues-differently" target="_blank" rel="noopener">Code</a>
-                            <a class="btn" href="https://huggingface.co/collections/mmmaurer/ai-argues-differently-datasets" target="_blank" rel="noopener">Data</a>
-                            <a class="btn" href="assets/pdf/posters/ai_argues_differently.pdf" target="_blank" rel="noopener">Poster</a>
-                            <a class="btn" href="assets/pdf/slides/ai-argues-differently.pdf" target="_blank" rel="noopener">Slides</a>
-                        </div>
-                        <pre class="bibtex" id="bib-donmez-etal-2025-ai" style="display:none">@inproceedings{donmez-etal-2025-ai,
+                            </article>
+                            <article class="publication">
+                                <h3><a href="https://aclanthology.org/2025.emnlp-main.1755/">AI Argues Differently: Distinct Argumentative and Linguistic Patterns of LLMs in Persuasive Contexts</a></h3>
+                                <p class="publication-meta">Dönmez*, <strong>Maurer*</strong>, Lapesa, and Falenska. EMNLP 2025, Suzhou, China.</p>
+                                <div class="pub-buttons">
+                                    <a class="btn" href="https://aclanthology.org/2025.emnlp-main.1755/" target="_blank" rel="noopener">Paper</a>
+                                    <button class="btn bib-btn" data-bib-id="bib-donmez-etal-2025-ai">BibTeX</button>
+                                    <a class="btn" href="https://github.com/esradonmez/ai-argues-differently" target="_blank" rel="noopener">Code</a>
+                                    <a class="btn" href="https://huggingface.co/collections/mmmaurer/ai-argues-differently-datasets" target="_blank" rel="noopener">Data</a>
+                                    <a class="btn" href="assets/pdf/posters/ai_argues_differently.pdf" target="_blank" rel="noopener">Poster</a>
+                                    <a class="btn" href="assets/pdf/slides/ai-argues-differently.pdf" target="_blank" rel="noopener">Slides</a>
+                                </div>
+                                <pre class="bibtex" id="bib-donmez-etal-2025-ai" style="display:none">@inproceedings{donmez-etal-2025-ai,
     title = "{AI} Argues Differently: Distinct Argumentative and Linguistic Patterns of {LLM}s in Persuasive Contexts",
     author = {D{"o}nmez*, Esra  and
       Maurer*, Maximilian  and
@@ -263,16 +271,16 @@
     ISBN = "979-8-89176-332-6",
     abstract = "Distinguishing LLM-generated text from human-written is a key challenge for safe and ethical NLP, particularly in high-stake settings such as persuasive online discourse. While recent work focuses on detection, real-world use cases also demand interpretable tools to help humans understand and distinguish LLM-generated texts. To this end, we present an analysis framework comparing human- and LLM-authored arguments using two easily-interpretable feature sets: general-purpose linguistic features (e.g., lexical richness, syntactic complexity) and domain-specific features related to argument quality (e.g., logical soundness, engagement strategies). Applied to */r/ChangeMyView* arguments by humans and three LLMs, our method reveals clear patterns: LLM-generated counter-arguments show lower type-token and lemma-token ratios but higher emotional intensity {---} particularly in anticipation and trust. They more closely resemble textbook-quality arguments {---} cogent, justified, explicitly respectful toward others, and positive in tone. Moreover, counter-arguments generated by LLMs converge more closely with the original post{'}s style and quality than those written by humans. Finally, we demonstrate that these differences enable a lightweight, interpretable, and highly effective classifier for detecting LLM-generated comments in CMV."
 </pre>
-                    </article>
-                    <article class="publication">
-                        <h3><a href="https://aclanthology.org/2025.naacl-long.382/">Towards a Perspectivist Turn in Argument Quality Assessment</a></h3>
-                        <p class="publication-meta">Romberg, <strong>Maurer</strong>, Wachsmuth, and Lapesa. NAACL 2025, Albuquerque, New Mexico.</p>
-                        <div class="pub-buttons">
-                            <a class="btn" href="https://aclanthology.org/2025.naacl-long.382/" target="_blank" rel="noopener">Paper</a>
-                            <button class="btn bib-btn" data-bib-id="bib-romberg-etal-2025-towards">BibTeX</button>
-                            <a class="btn" href="https://github.com/juliaromberg/perspectivist-turn-aq" target="_blank" rel="noopener">Code & Data</a>
-                        </div>
-                        <pre class="bibtex" id="bib-romberg-etal-2025-towards" style="display:none">@inproceedings{romberg-etal-2025-towards,
+                            </article>
+                            <article class="publication">
+                                <h3><a href="https://aclanthology.org/2025.naacl-long.382/">Towards a Perspectivist Turn in Argument Quality Assessment</a></h3>
+                                <p class="publication-meta">Romberg, <strong>Maurer</strong>, Wachsmuth, and Lapesa. NAACL 2025, Albuquerque, New Mexico.</p>
+                                <div class="pub-buttons">
+                                    <a class="btn" href="https://aclanthology.org/2025.naacl-long.382/" target="_blank" rel="noopener">Paper</a>
+                                    <button class="btn bib-btn" data-bib-id="bib-romberg-etal-2025-towards">BibTeX</button>
+                                    <a class="btn" href="https://github.com/juliaromberg/perspectivist-turn-aq" target="_blank" rel="noopener">Code & Data</a>
+                                </div>
+                                <pre class="bibtex" id="bib-romberg-etal-2025-towards" style="display:none">@inproceedings{romberg-etal-2025-towards,
     title = "Towards a Perspectivist Turn in Argument Quality Assessment",
     author = "Romberg, Julia  and
       Maurer, Maximilian  and
@@ -288,17 +296,17 @@
     ISBN = "979-8-89176-189-6",
     abstract = "The assessment of argument quality depends on well-established logical, rhetorical, and dialectical properties that are unavoidably subjective: multiple valid assessments may exist, there is no unequivocal ground truth. This aligns with recent paths in machine learning, which embrace the co-existence of different perspectives. However, this potential remains largely unexplored in NLP research on argument quality. One crucial reason seems to be the yet unexplored availability of suitable datasets. We fill this gap by conducting a systematic review of argument quality datasets. We assign them to a multi-layered categorization targeting two aspects: (a) What has been annotated: we collect the quality dimensions covered in datasets and consolidate them in an overarching taxonomy, increasing dataset comparability and interoperability. (b) Who annotated: we survey what information is given about annotators, enabling perspectivist research and grounding our recommendations for future actions. To this end, we discuss datasets suitable for developing perspectivist models (i.e., those containing individual, non-aggregated annotations), and we showcase the importance of a controlled selection of annotators in a pilot study."
 </pre>
-                    </article>
-                    <article class="publication">
-                        <h3><a href="https://aclanthology.org/2024.argmining-1.18/">GESIS-DSM at PerspectiveArg2024: A Matter of Style? Socio-Cultural Differences in Argumentation</a></h3>
-                        <p class="publication-meta"><strong>Maurer</strong>, Romberg, Reuver, Weldekiros and Lapesa. ArgMining 2024, Bangkok, Thailand.</p>
-                        <div class="pub-buttons">
-                            <a class="btn" href="https://aclanthology.org/2024.argmining-1.18/" target="_blank" rel="noopener">Paper</a>
-                            <button class="btn bib-btn" data-bib-id="bib-maurer-etal-2024-gesis">BibTeX</button>
-                            <a class="btn" href="https://github.com/mmmaurer/perspective_argument_retrieval" target="_blank" rel="noopener">Code</a>
-                            <a class="btn" href="assets/pdf/slides/gesis-dsm-at-perspectivearg.pdf" target="_blank" rel="noopener">Slides</a>
-                        </div>
-                        <pre class="bibtex" id="bib-maurer-etal-2024-gesis" style="display:none">@inproceedings{maurer-etal-2024-gesis,
+                            </article>
+                            <article class="publication">
+                                <h3><a href="https://aclanthology.org/2024.argmining-1.18/">GESIS-DSM at PerspectiveArg2024: A Matter of Style? Socio-Cultural Differences in Argumentation</a></h3>
+                                <p class="publication-meta"><strong>Maurer</strong>, Romberg, Reuver, Weldekiros and Lapesa. ArgMining 2024, Bangkok, Thailand.</p>
+                                <div class="pub-buttons">
+                                    <a class="btn" href="https://aclanthology.org/2024.argmining-1.18/" target="_blank" rel="noopener">Paper</a>
+                                    <button class="btn bib-btn" data-bib-id="bib-maurer-etal-2024-gesis">BibTeX</button>
+                                    <a class="btn" href="https://github.com/mmmaurer/perspective_argument_retrieval" target="_blank" rel="noopener">Code</a>
+                                    <a class="btn" href="assets/pdf/slides/gesis-dsm-at-perspectivearg.pdf" target="_blank" rel="noopener">Slides</a>
+                                </div>
+                                <pre class="bibtex" id="bib-maurer-etal-2024-gesis" style="display:none">@inproceedings{maurer-etal-2024-gesis,
     title = "{GESIS}-{DSM} at {P}erpective{A}rg2024: A Matter of Style? Socio-Cultural Differences in Argumentation",
     author = "Maurer, Maximilian  and
       Romberg, Julia  and
@@ -314,18 +322,18 @@
     pages = "169--181",
     abstract = "This paper describes the contribution of team GESIS-DSM to the Perspective Argument Retrieval Task, a task on retrieving socio-culturally relevant and diverse arguments for different user queries. Our experiments and analyses aim to explore the nature of the socio-cultural specialization in argument retrieval: (how) do the arguments written by different socio-cultural groups differ? We investigate the impact of content and style for the task of identifying arguments relevant to a query and a certain demographic attribute. In its different configurations, our system employs sentence embedding representations, arguments generated with Large Language Model, as well as stylistic features. final method places third overall in the shared task, and, in comparison, does particularly well in the most difficult evaluation scenario, where the socio-cultural background of the argument author is implicit (i.e. has to be inferred from the text). This result indicates that socio-cultural differences in argument production may indeed be a matter of style."
 </pre>
-                    </article>
-                    <article class="publication">
-                        <h3><a href="https://aclanthology.org/2024.findings-emnlp.354/">Toeing the Party Line: Election Manifestos as a Key to Understand Political Discourse on Twitter</a></h3>
-                        <p class="publication-meta"><strong>Maurer</strong>, Ceron, Padó, and Lapesa. Findings of EMNLP 2024, Miami, Florida.</p>
-                        <div class="pub-buttons">
-                            <a class="btn" href="https://aclanthology.org/2024.findings-emnlp.354/" target="_blank" rel="noopener">Paper</a>
-                            <button class="btn bib-btn" data-bib-id="bib-maurer-etal-2024-toeing">BibTeX</button>
-                            <a class="btn" href="https://github.com/mmmaurer/toeing-the-party-line" target="_blank" rel="noopener">Code</a>
-                            <a class="btn" href="assets/pdf/posters/toeing-the-party-line_poster.pdf" target="_blank" rel="noopener">Poster</a>
-                            <a class="btn" href="assets/pdf/slides/toeing-the-party-line_pres.pdf" target="_blank" rel="noopener">Slides</a>
-                        </div>
-                        <pre class="bibtex" id="bib-maurer-etal-2024-toeing" style="display:none">@inproceedings{maurer-etal-2024-toeing,
+                            </article>
+                            <article class="publication">
+                                <h3><a href="https://aclanthology.org/2024.findings-emnlp.354/">Toeing the Party Line: Election Manifestos as a Key to Understand Political Discourse on Twitter</a></h3>
+                                <p class="publication-meta"><strong>Maurer</strong>, Ceron, Padó, and Lapesa. Findings of EMNLP 2024, Miami, Florida.</p>
+                                <div class="pub-buttons">
+                                    <a class="btn" href="https://aclanthology.org/2024.findings-emnlp.354/" target="_blank" rel="noopener">Paper</a>
+                                    <button class="btn bib-btn" data-bib-id="bib-maurer-etal-2024-toeing">BibTeX</button>
+                                    <a class="btn" href="https://github.com/mmmaurer/toeing-the-party-line" target="_blank" rel="noopener">Code</a>
+                                    <a class="btn" href="assets/pdf/posters/toeing-the-party-line_poster.pdf" target="_blank" rel="noopener">Poster</a>
+                                    <a class="btn" href="assets/pdf/slides/toeing-the-party-line_pres.pdf" target="_blank" rel="noopener">Slides</a>
+                                </div>
+                                <pre class="bibtex" id="bib-maurer-etal-2024-toeing" style="display:none">@inproceedings{maurer-etal-2024-toeing,
     title = "Toeing the Party Line: Election Manifestos as a Key to Understand Political Discourse on {T}witter",
     author = "Maurer, Maximilian  and
       Ceron, Tanise  and
@@ -340,16 +348,16 @@
     pages = "6115--6130",
     abstract = "Political discourse on Twitter is a moving target: politicians continuously make statements about their positions. It is therefore crucial to track their discourse on social media to understand their ideological positions and goals. However, Twitter data is also challenging to work with since it is ambiguous and often dependent on social context, and consequently, recent work on political positioning has tended to focus strongly on manifestos (parties' electoral programs) rather than social media.In this paper, we extend recently proposed methods to predict pairwise positional similarities between parties from the manifesto case to the Twitter case, using hashtags as a signal to fine-tune text representations, without the need for manual annotation. We verify the efficacy of fine-tuning and conduct a series of experiments that assess the robustness of our method for low-resource scenarios. We find that our method yields stable positionings reflective of manifesto positionings, both in scenarios with all tweets of candidates across years available and when only smaller subsets from shorter time periods are available. This indicates that it is possible to reliably analyze the relative positioning of actors without the need for manual annotation, even in the noisier context of social media."
 </pre>
-                    </article>
-                    <article class="publication">
-                        <h3><a href="https://aclanthology.org/2023.konvens-main.4/">Classifying Noun Compounds for Present-Day Compositionality: Contributions of Diachronic Frequency and Productivity Patterns</a></h3>
-                        <p class="publication-meta"><strong>Maurer</strong>, Jenkins, Miletić, and Schulte im Walde. KONVENS 2023, Ingolstadt, Germany.</p>
-                        <div class="pub-buttons">
-                            <a class="btn" href="https://aclanthology.org/2023.konvens-main.4/" target="_blank" rel="noopener">Paper</a>
-                            <button class="btn bib-btn" data-bib-id="bib-maurer-etal-2023-classifying">BibTeX</button>
-                            <a class="btn" href="assets/pdf/slides/classifying-noun-compounds.pdf" target="_blank" rel="noopener">Slides</a>
-                        </div>
-                        <pre class="bibtex" id="bib-maurer-etal-2023-classifying" style="display:none">@inproceedings{maurer-etal-2023-classifying,
+                            </article>
+                            <article class="publication">
+                                <h3><a href="https://aclanthology.org/2023.konvens-main.4/">Classifying Noun Compounds for Present-Day Compositionality: Contributions of Diachronic Frequency and Productivity Patterns</a></h3>
+                                <p class="publication-meta"><strong>Maurer</strong>, Jenkins, Miletić, and Schulte im Walde. KONVENS 2023, Ingolstadt, Germany.</p>
+                                <div class="pub-buttons">
+                                    <a class="btn" href="https://aclanthology.org/2023.konvens-main.4/" target="_blank" rel="noopener">Paper</a>
+                                    <button class="btn bib-btn" data-bib-id="bib-maurer-etal-2023-classifying">BibTeX</button>
+                                    <a class="btn" href="assets/pdf/slides/classifying-noun-compounds.pdf" target="_blank" rel="noopener">Slides</a>
+                                </div>
+                                <pre class="bibtex" id="bib-maurer-etal-2023-classifying" style="display:none">@inproceedings{maurer-etal-2023-classifying,
     title = "Classifying Noun Compounds for Present-Day Compositionality: Contributions of Diachronic Frequency and Productivity Patterns",
     author = "Maurer, Maximilian  and
       Jenkins, Chris  and
@@ -363,18 +371,24 @@
     pages = "40--51"
 }
 </pre>
-                    </article>
-                </div>
-            </section>
+                            </article>
+                        </div>
+                    </section>
 
-            <!-- Contact Section -->
-            <section id="contact" class="section">
-                <h2>Contact</h2>
-                <div class="contact-info">
-                    <p><strong>Email:</strong> <a href="mailto:maximilian.maurer@gesis.org">maximilian.maurer@gesis.org</a></p>
+                    <!-- Contact Section -->
+                    <section id="contact" class="section">
+                        <h2>Contact</h2>
+                        <div class="contact-info">
+                            <p><strong>Email:</strong> <a href="mailto:maximilian.maurer@gesis.org">maximilian.maurer@gesis.org</a></p>
+                        </div>
+                    </section>
                 </div>
-            </section>
+            </div>
         </main>
+
+        <footer class="site-footer">
+            <p>© 2026 Maximilian Maurer</p>
+        </footer>
     </div>
     <script src="site.js" defer></script>
 </body>
